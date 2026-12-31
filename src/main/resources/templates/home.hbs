@@ -1,0 +1,80 @@
+{{! --- Header: Navegación del Usuario --- }}
+{{#partial "contenido-header"}}
+  {{#if esRegistrado}}
+    <span>👤 {{username}}</span>
+    {{#if esAdmin}}
+      <a href="/dashboard" class="link-primary">Panel Admin</a>
+    {{/if}}
+    <a href="/logout" class="link-danger">Cerrar sesión</a>
+  {{else}}
+    <a href="/login" class="link-primary">Iniciar sesión</a>
+    <a href="/register" class="link-primary">Registrarse</a>
+  {{/if}}
+{{/partial}}
+
+{{#partial "contenido"}}
+<div class="home-wrapper">
+
+  {{!-- HERO PRINCIPAL --}}
+  <section class="home-hero text-center">
+    <h1 class="home-title">{{mensaje}}</h1>
+    <p class="home-subtitle">
+      Explorá, descubrí y compartí hechos históricos en un mapa interactivo
+    </p>
+
+    <div class="mt-4">
+      <a href="/hechos/buscar" class="btn btn-lg btn-primary home-btn-primary">
+        🔍 Explorar Hechos
+      </a>
+      <a href="/hechos/nuevo" class="btn btn-lg btn-outline-light ms-3">
+        📝 Agregar Hecho
+      </a>
+    </div>
+  </section>
+
+  {{!-- SECCIÓN DE FUNCIONALIDADES --}}
+  <section class="container py-5">
+    <div class="row g-4 text-center">
+
+      <div class="col-md-4">
+        <div class="home-feature-card">
+          <div class="home-icon">🌍</div>
+          <h3>Explorá</h3>
+          <p>Buscá hechos por ubicación, fecha o categoría de forma simple e intuitiva.</p>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="home-feature-card">
+          <div class="home-icon">📝</div>
+          <h3>Contribuí</h3>
+          <p>Agregá nuevos acontecimientos históricos y ayudá a expandir la colección.</p>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="home-feature-card">
+          <div class="home-icon">🤝</div>
+          <h3>Colaborá</h3>
+          <p>Participá en una comunidad que valida y mejora la información.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  {{!-- ADMIN CTA --}}
+  {{#if esAdmin}}
+  <section class="container text-center pb-5">
+    <div class="home-admin-box">
+      🛡️ Acceso a herramientas administrativas
+      <br>
+      <a href="/dashboard" class="btn btn-warning mt-3">Ir al Panel</a>
+    </div>
+  </section>
+  {{/if}}
+
+</div>
+{{/partial}}
+
+{{>templates/layout}}
